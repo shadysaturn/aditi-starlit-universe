@@ -167,6 +167,95 @@ button:hover {
   z-index: 2;
   }
   
+#constellation {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  padding: 65px 15px 30px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #211944 0%,
+    #100d27 65%,
+    #050510 100%
+  );
+}
+
+#constellation h2 {
+  font-size: 29px;
+  font-weight: normal;
+  color: #f1eaff;
+  text-shadow: 0 0 20px #bca6ff;
+}
+
+#constellation > p {
+  color: #c5bddb;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.constellation-map {
+  position: relative;
+  width: min(100%, 340px);
+  height: 310px;
+  margin: 35px auto;
+}
+
+.constellation-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.star {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid #d8c8ff;
+  background: #9b79e844;
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 0 15px #bca6ff, 0 0 35px #9875ff88;
+  animation: starPulse 2s infinite alternate;
+  z-index: 2;
+}
+
+.star:hover {
+  transform: scale(1.2);
+  background: #bca6ff66;
+}
+
+.s1 { left: 10%; top: 12%; }
+.s2 { left: 41%; top: 2%; }
+.s3 { left: 74%; top: 19%; }
+.s4 { left: 61%; top: 60%; }
+.s5 { left: 23%; top: 70%; }
+
+@keyframes starPulse {
+  from {
+    box-shadow: 0 0 10px #bca6ff;
+  }
+  to {
+    box-shadow: 0 0 25px #d9caff, 0 0 45px #9875ff;
+  }
+}
+
+#starMessage {
+  max-width: 300px;
+  margin: 20px auto;
+  padding: 25px;
+  border: 1px solid #bca6ff77;
+  border-radius: 18px;
+  background: #ffffff0d;
+  color: #eee6ff;
+  box-shadow: 0 0 30px #9875ff33;
+  }
+  
 </style>
 </head>
 
@@ -195,10 +284,38 @@ button:hover {
 
 </main>
 
+<section id="constellation" style="display:none;">
+  <h2>Find Your Little Stars ✨</h2>
+  <p>Every star has a little secret for you.</p>
+
+  <div class="constellation-map">
+    <svg viewBox="0 0 320 300">
+      <path d="M55 65 L155 35 L260 85 L220 205 L95 235 L55 65"
+        fill="none" stroke="#bca6ff"
+        stroke-width="1.5" opacity=".6"/>
+    </svg>
+
+    <button class="star s1" onclick="openStar(1)">✦</button>
+    <button class="star s2" onclick="openStar(2)">✦</button>
+    <button class="star s3" onclick="openStar(3)">✦</button>
+    <button class="star s4" onclick="openStar(4)">✦</button>
+    <button class="star s5" onclick="openStar(5)">✦</button>
+  </div>
+
+  <div id="starMessage" style="display:none;">
+    <p id="starText"></p>
+    <button onclick="closeStar()">Close ✨</button>
+  </div>
+</section>
+  
 <script>
+
 function enterUniverse() {
-  document.getElementById("message").style.display = "block";
+  document.querySelector(".content").style.display = "none";
+  document.getElementById("constellation").style.display = "block";
+  document.body.style.overflow = "auto";
 }
+  
 const starfield = document.getElementById("starfield");
 
 for (let i = 0; i < 75; i++) {
@@ -229,6 +346,23 @@ function createShootingStar() {
 }
 
 setInterval(createShootingStar, 4500);
+ 
+function openStar(number) {
+  const messages = {
+    1: "A little collection of beautiful moments ✨",
+    2: "Some people are simply one of a kind 💜",
+    3: "Keep shining, little star 🌟",
+    4: "May life bring you endless happiness 🌙",
+    5: "There's one more surprise waiting for you 💌"
+  };
+
+  document.getElementById("starMessage").style.display = "block";
+  document.getElementById("starText").textContent = messages[number];
+}
+
+function closeStar() {
+  document.getElementById("starMessage").style.display = "none";
+  }
   
 </script>
 
