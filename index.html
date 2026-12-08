@@ -113,11 +113,65 @@ button:hover {
   display: none;
 }
 
+#starfield {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #d9caff;
+  animation: starGlow var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+  from {
+    opacity: .15;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(-35deg);
+  animation: shoot 1s linear forwards;
+  filter: drop-shadow(0 0 5px white);
+}
+
+@keyframes shoot {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-250px, 180px) rotate(-35deg);
+  }
+}
+
+.content {
+  z-index: 2;
+  }
+  
 </style>
 </head>
 
 <body>
-
+<div id="starfield"></div>
 <div class="stars"></div>
 <div class="moon"></div>
 
@@ -145,6 +199,37 @@ button:hover {
 function enterUniverse() {
   document.getElementById("message").style.display = "block";
 }
+const starfield = document.getElementById("starfield");
+
+for (let i = 0; i < 75; i++) {
+  const star = document.createElement("span");
+  star.className = "sparkle";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.setProperty(
+    "--duration",
+    (2 + Math.random() * 4) + "s"
+  );
+
+  star.style.animationDelay = Math.random() * 4 + "s";
+  starfield.appendChild(star);
+}
+
+function createShootingStar() {
+  const star = document.createElement("div");
+  star.className = "shooting-star";
+
+  star.style.left = (20 + Math.random() * 80) + "%";
+  star.style.top = (Math.random() * 65) + "%";
+
+  starfield.appendChild(star);
+
+  setTimeout(() => star.remove(), 1100);
+}
+
+setInterval(createShootingStar, 4500);
+  
 </script>
 
 </body>
