@@ -1,1 +1,152 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi's Little Universe ✨</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  background: radial-gradient(
+    ellipse at bottom,
+    #292052 0%,
+    #100d27 50%,
+    #050510 100%
+  );
+  color: white;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 30% 70%, #c9baff 99%, transparent),
+    radial-gradient(1px 1px at 80% 30%, white 99%, transparent),
+    radial-gradient(2px 2px at 65% 85%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 90% 65%, #c9baff 99%, transparent);
+  background-size: 230px 230px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.moon {
+  position: absolute;
+  top: 12%;
+  right: 16%;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #fff2d2;
+  box-shadow: 0 0 35px #e5caff, 0 0 90px #aa8bff66;
+}
+
+.content {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.small {
+  color: #c9b9ff;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  font-weight: normal;
+  line-height: 1.2;
+  text-shadow: 0 0 30px #bca6ff66;
+}
+
+.subtitle {
+  color: #c5bddb;
+  font-size: 15px;
+  margin-top: 20px;
+  letter-spacing: 1px;
+}
+
+button {
+  margin-top: 42px;
+  padding: 15px 30px;
+  border: 1px solid #bca6ff88;
+  border-radius: 40px;
+  background: #ffffff0c;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #bca6ff33;
+  box-shadow: 0 0 25px #bca6ff66;
+  transform: translateY(-3px);
+}
+
+#message {
+  margin-top: 22px;
+  color: #d8cbff;
+  font-size: 14px;
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<main class="content">
+
+  <div class="small">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>Welcome to<br>your universe ✨</h1>
+
+  <p class="subtitle">
+    Somewhere between the stars, a little surprise awaits.
+  </p>
+
+  <button onclick="enterUniverse()">
+    ENTER MY UNIVERSE →
+  </button>
+
+  <p id="message">
+    Your little universe is waiting... 🌙
+  </p>
+
+</main>
+
+<script>
+function enterUniverse() {
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
