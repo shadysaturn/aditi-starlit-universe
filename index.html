@@ -465,6 +465,37 @@ function closeStar() {
   document.getElementById("starMessage").style.display = "none";
   }
   
+const chatPhotos = [
+  "images/chats/2208731303246202.jpg",
+  "images/chats/741275694948433.jpg",
+  "images/chats/IMG_20261208_163809.jpg",
+  "images/chats/Picsart_26-12-09_09-13-23-418.jpg",
+  "images/chats/Screenshot_2026-01-02-22-00-29-29_1c337646f29875672b5a61192b9010f9.jpg"
+];
+
+let chatIndex = 0;
+
+function showChat() {
+  document.getElementById("chatImage").src = chatPhotos[chatIndex];
+  document.getElementById("chatCount").textContent =
+    (chatIndex + 1) + " / " + chatPhotos.length;
+}
+
+function nextChat() {
+  chatIndex = (chatIndex + 1) % chatPhotos.length;
+  showChat();
+}
+
+function previousChat() {
+  chatIndex = (chatIndex - 1 + chatPhotos.length) % chatPhotos.length;
+  showChat();
+}
+
+function backToStars() {
+  document.getElementById("chatMemories").style.display = "none";
+  document.getElementById("constellation").style.display = "block";
+  }
+  
 </script>
 
 </body>
