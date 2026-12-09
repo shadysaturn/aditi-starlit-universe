@@ -449,8 +449,17 @@ function createShootingStar() {
 setInterval(createShootingStar, 4500);
  
 function openStar(number) {
+
+  if (number === 1) {
+    document.getElementById("constellation").style.display = "none";
+    document.getElementById("chatMemories").style.display = "block";
+
+    chatIndex = 0;
+    showChat();
+    return;
+  }
+
   const messages = {
-    1: "A little collection of beautiful moments ✨",
     2: "Some people are simply one of a kind 💜",
     3: "Keep shining, little star 🌟",
     4: "May life bring you endless happiness 🌙",
@@ -459,7 +468,7 @@ function openStar(number) {
 
   document.getElementById("starMessage").style.display = "block";
   document.getElementById("starText").textContent = messages[number];
-}
+             }
 
 function closeStar() {
   document.getElementById("starMessage").style.display = "none";
