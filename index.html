@@ -256,6 +256,78 @@ button:hover {
   box-shadow: 0 0 30px #9875ff33;
   }
   
+/* MEMORY SLIDESHOW */
+
+.memory-section {
+  display: none;
+  position: relative;
+  z-index: 4;
+  min-height: 100vh;
+  padding: 55px 18px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #211944,
+    #100d27 70%,
+    #050510
+  );
+}
+
+.memory-section h2 {
+  font-size: 28px;
+  font-weight: normal;
+  color: #f1eaff;
+  text-shadow: 0 0 20px #bca6ff;
+}
+
+.memory-section .description {
+  color: #c5bddb;
+  margin: 15px 0 25px;
+  font-size: 14px;
+}
+
+.memory-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 15px;
+  border: 1px solid #bca6ff77;
+  border-radius: 18px;
+  background: #ffffff0d;
+  box-shadow: 0 0 30px #9875ff33;
+}
+
+.memory-card img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.memory-caption {
+  color: #e5dcff;
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.memory-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.memory-controls button {
+  margin-top: 22px;
+  padding: 12px 20px;
+}
+
+.memory-count {
+  color: #c9b9ff;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
 </style>
 </head>
 
