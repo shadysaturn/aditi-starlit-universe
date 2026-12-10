@@ -492,6 +492,10 @@ const chatCaptions = [
 ];
 function showChat() {
   document.getElementById("chatImage").src = chatPhotos[chatIndex];
+
+  document.getElementById("chatCaption").textContent =
+    chatCaptions[chatIndex];
+
   document.getElementById("chatCount").textContent =
     (chatIndex + 1) + " / " + chatPhotos.length;
 }
