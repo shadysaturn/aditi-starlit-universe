@@ -266,15 +266,25 @@ button:hover {
 
 #letterCard {
   display: none;
-  max-width: 420px;
+  max-width: 460px;
+  max-height: 65vh;
+  overflow-y: auto;
   margin: 30px auto;
-  padding: 30px 22px;
+  padding: 25px 22px;
   border: 1px solid #d8c8ff88;
   border-radius: 18px;
   background: #ffffff0d;
   box-shadow: 0 0 35px #9875ff44;
-  line-height: 1.8;
   color: #eee6ff;
+  scrollbar-color: #9b79e8 #211944;
+}
+
+.letter-text {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: left;
+  white-space: pre-line;
 }
 
 .envelope {
@@ -419,12 +429,25 @@ button:hover {
 
   <div id="letterCard">
     <h2>A Little Note For You 🌙</h2>
-    <p style="margin-top:20px;">
-      YOUR LETTER GOES HERE.
-    </p>
-    <p style="margin-top:15px; color:#c9b9ff;">
-      Replace this placeholder with your own words before publishing.
-    </p>
+
+    <div class="letter-text">So, bauni... finally saare stars explore kar liye? 😭
+
+Itna sab banane mein time laga, aur tu pata nahi kitni der mein dekh ke khatam kar degi. Typical dodo behaviour.
+
+Anyway, mujhe nahi pata ye saari cheezein kitni achhi bani hain, but jo bhi hai, tere naam hai. Kuch screenshots, kuch random pictures, kuch artwork aur kuch aise moments jinhe dekhkar bas hasi aa jaati hai.
+
+Kabhi-kabhi sochta hoon hum dono ki conversations ka koi proper context bhi hota tha ya bas do namoone apni-apni duniya mein bakwaas kar rahe the. 😭
+
+Jokes apart 🏄🏻, tere birthday pe tujhse ek wish maang raha hoon. Jitna ho sake, please mujhse share kiya kar apni maansik uljhanein. Mujhe achha lagega, waise bhi.
+
+Aaj woh din hai jab apan dono ka cold war chal raha tha (busy hai wala). Tujhse kaafi baat karne ka mann kar raha tha mera, but sorryy, thoda 😃 ajeeb hoon.
+
+Once again HAPPYY BRDY 👉🏻👈🏻😋 dodo.
+
+Aur haan, itna padh liya toh ab jaa 😃 ek bhabhi dhundh ke laa.
+
+— Tera pareshan karne wala bhaiya.
+(Khamba 🐸)</div>
   </div>
 
   <button class="back-button" onclick="backToStars()">← Back to Stars</button>
@@ -553,7 +576,7 @@ function previousChat() {
   showChat();
 }
 
-// SOLO PHOTOS - THE EXCLUDED SCREENSHOT IS NOT INCLUDED
+// SOLO PHOTOS
 const soloPhotos = [
   "images/solo/IMG-20260531-WA0002.jpg",
   "images/solo/IMG-20260811-WA0005.jpg",
@@ -650,4 +673,3 @@ function revealLetter() {
 
 </body>
 </html>
-
