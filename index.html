@@ -17,18 +17,14 @@ body {
   min-height: 100vh;
   overflow: hidden;
   font-family: Georgia, serif;
-  background: radial-gradient(
-    ellipse at bottom,
-    #292052 0%,
-    #100d27 50%,
-    #050510 100%
-  );
+  background: radial-gradient(ellipse at bottom, #292052 0%, #100d27 50%, #050510 100%);
   color: white;
 }
 
 .stars {
   position: fixed;
   inset: 0;
+  pointer-events: none;
   background-image:
     radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
     radial-gradient(2px 2px at 30% 70%, #c9baff 99%, transparent),
@@ -45,7 +41,7 @@ body {
 }
 
 .moon {
-  position: absolute;
+  position: fixed;
   top: 12%;
   right: 16%;
   width: 75px;
@@ -53,10 +49,12 @@ body {
   border-radius: 50%;
   background: #fff2d2;
   box-shadow: 0 0 35px #e5caff, 0 0 90px #aa8bff66;
+  pointer-events: none;
 }
 
 .content {
   position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -88,14 +86,15 @@ h1 {
 }
 
 button {
-  margin-top: 42px;
-  padding: 15px 30px;
+  margin-top: 25px;
+  padding: 13px 25px;
   border: 1px solid #bca6ff88;
   border-radius: 40px;
   background: #ffffff0c;
   color: white;
+  font-family: Georgia, serif;
   font-size: 13px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: .3s;
 }
@@ -104,13 +103,6 @@ button:hover {
   background: #bca6ff33;
   box-shadow: 0 0 25px #bca6ff66;
   transform: translateY(-3px);
-}
-
-#message {
-  margin-top: 22px;
-  color: #d8cbff;
-  font-size: 14px;
-  display: none;
 }
 
 #starfield {
@@ -132,14 +124,8 @@ button:hover {
 }
 
 @keyframes starGlow {
-  from {
-    opacity: .15;
-    transform: scale(.7);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.8);
-  }
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.8); }
 }
 
 .shooting-star {
@@ -153,42 +139,29 @@ button:hover {
 }
 
 @keyframes shoot {
-  from {
-    opacity: 1;
-    transform: translate(0, 0) rotate(-35deg);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-250px, 180px) rotate(-35deg);
-  }
+  from { opacity: 1; transform: translate(0, 0) rotate(-35deg); }
+  to { opacity: 0; transform: translate(-250px, 180px) rotate(-35deg); }
 }
 
-.content {
-  z-index: 2;
-  }
-  
 #constellation {
   position: relative;
   z-index: 3;
   min-height: 100vh;
   padding: 65px 15px 30px;
   text-align: center;
-  background: radial-gradient(
-    ellipse at center,
-    #211944 0%,
-    #100d27 65%,
-    #050510 100%
-  );
+  background: radial-gradient(ellipse at center, #211944 0%, #100d27 65%, #050510 100%);
 }
 
-#constellation h2 {
-  font-size: 29px;
+#constellation h2,
+.memory-section h2 {
+  font-size: 28px;
   font-weight: normal;
   color: #f1eaff;
   text-shadow: 0 0 20px #bca6ff;
 }
 
-#constellation > p {
+#constellation > p,
+.description {
   color: #c5bddb;
   margin-top: 14px;
   font-size: 14px;
@@ -206,7 +179,6 @@ button:hover {
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
 .star {
@@ -225,11 +197,6 @@ button:hover {
   z-index: 2;
 }
 
-.star:hover {
-  transform: scale(1.2);
-  background: #bca6ff66;
-}
-
 .s1 { left: 10%; top: 12%; }
 .s2 { left: 41%; top: 2%; }
 .s3 { left: 74%; top: 19%; }
@@ -237,53 +204,22 @@ button:hover {
 .s5 { left: 23%; top: 70%; }
 
 @keyframes starPulse {
-  from {
-    box-shadow: 0 0 10px #bca6ff;
-  }
-  to {
-    box-shadow: 0 0 25px #d9caff, 0 0 45px #9875ff;
-  }
+  from { box-shadow: 0 0 10px #bca6ff; }
+  to { box-shadow: 0 0 25px #d9caff, 0 0 45px #9875ff; }
 }
-
-#starMessage {
-  max-width: 300px;
-  margin: 20px auto;
-  padding: 25px;
-  border: 1px solid #bca6ff77;
-  border-radius: 18px;
-  background: #ffffff0d;
-  color: #eee6ff;
-  box-shadow: 0 0 30px #9875ff33;
-  }
-  
-/* MEMORY SLIDESHOW */
 
 .memory-section {
   display: none;
   position: relative;
   z-index: 4;
   min-height: 100vh;
-  padding: 55px 18px;
+  padding: 55px 18px 40px;
   text-align: center;
-  background: radial-gradient(
-    ellipse at center,
-    #211944,
-    #100d27 70%,
-    #050510
-  );
-}
-
-.memory-section h2 {
-  font-size: 28px;
-  font-weight: normal;
-  color: #f1eaff;
-  text-shadow: 0 0 20px #bca6ff;
+  background: radial-gradient(ellipse at center, #211944, #100d27 70%, #050510);
 }
 
 .memory-section .description {
-  color: #c5bddb;
   margin: 15px 0 25px;
-  font-size: 14px;
 }
 
 .memory-card {
@@ -297,8 +233,9 @@ button:hover {
 }
 
 .memory-card img {
+  display: block;
   width: 100%;
-  max-height: 420px;
+  max-height: 440px;
   object-fit: contain;
   border-radius: 12px;
 }
@@ -317,43 +254,63 @@ button:hover {
   flex-wrap: wrap;
 }
 
-.memory-controls button {
-  margin-top: 22px;
-  padding: 12px 20px;
-}
-
 .memory-count {
   color: #c9b9ff;
   margin-top: 18px;
   font-size: 13px;
 }
 
+.back-button {
+  margin-top: 35px;
+}
+
+#letterCard {
+  display: none;
+  max-width: 420px;
+  margin: 30px auto;
+  padding: 30px 22px;
+  border: 1px solid #d8c8ff88;
+  border-radius: 18px;
+  background: #ffffff0d;
+  box-shadow: 0 0 35px #9875ff44;
+  line-height: 1.8;
+  color: #eee6ff;
+}
+
+.envelope {
+  font-size: 65px;
+  margin: 15px 0;
+  filter: drop-shadow(0 0 15px #bca6ff);
+}
+
+@media (max-width: 480px) {
+  .memory-section {
+    padding: 45px 14px 35px;
+  }
+
+  .memory-card img {
+    max-height: 55vh;
+  }
+
+  .moon {
+    width: 55px;
+    height: 55px;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <div id="starfield"></div>
 <div class="stars"></div>
 <div class="moon"></div>
 
 <main class="content">
-
   <div class="small">A LITTLE SOMETHING FOR YOU</div>
-
   <h1>Welcome to<br>your universe ✨</h1>
-
-  <p class="subtitle">
-    Somewhere between the stars, a little surprise awaits.
-  </p>
-
-  <button onclick="enterUniverse()">
-    ENTER MY UNIVERSE →
-  </button>
-
-  <p id="message">
-    Your little universe is waiting... 🌙
-  </p>
-
+  <p class="subtitle">Somewhere between the stars, a little surprise awaits.</p>
+  <button onclick="enterUniverse()">ENTER MY UNIVERSE →</button>
 </main>
 
 <section id="constellation" style="display:none;">
@@ -363,8 +320,7 @@ button:hover {
   <div class="constellation-map">
     <svg viewBox="0 0 320 300">
       <path d="M55 65 L155 35 L260 85 L220 205 L95 235 L55 65"
-        fill="none" stroke="#bca6ff"
-        stroke-width="1.5" opacity=".6"/>
+        fill="none" stroke="#bca6ff" stroke-width="1.5" opacity=".6"/>
     </svg>
 
     <button class="star s1" onclick="openStar(1)">✦</button>
@@ -373,43 +329,30 @@ button:hover {
     <button class="star s4" onclick="openStar(4)">✦</button>
     <button class="star s5" onclick="openStar(5)">✦</button>
   </div>
-
-  <div id="starMessage" style="display:none;">
-    <p id="starText"></p>
-    <button onclick="closeStar()">Close ✨</button>
-  </div>
 </section>
-  
+
+<!-- STAR 1: CHATS -->
 <section id="chatMemories" class="memory-section">
-
   <h2>Our Little Memories 💬</h2>
-
-  <p class="description">
-    A little journey through our conversations ✨
-  </p>
+  <p class="description">A little journey through our conversations ✨</p>
 
   <div class="memory-card">
-
     <img id="chatImage" src="" alt="Our chat memory">
-
-    <p id="chatCaption" class="memory-caption">
-      A little memory waiting to be seen...
-    </p>
-
+    <p id="chatCaption" class="memory-caption"></p>
   </div>
 
-  <p id="chatCount" class="memory-count">1 / 5</p>
+  <p id="chatCount" class="memory-count"></p>
 
   <div class="memory-controls">
     <button onclick="previousChat()">← Previous</button>
     <button onclick="nextChat()">Next →</button>
   </div>
 
-  <button onclick="backToStars()">← Back to Stars</button>
-
+  <button class="back-button" onclick="backToStars()">← Back to Stars</button>
 </section>
-  <section id="soloMemories" class="memory-section">
 
+<!-- STAR 2: SOLO PHOTOS -->
+<section id="soloMemories" class="memory-section">
   <h2>Aditi's Gallery 🌷</h2>
   <p class="description">A little collection of your moments ✨</p>
 
@@ -417,37 +360,93 @@ button:hover {
     <img id="soloImage" src="" alt="Aditi's photo">
   </div>
 
-  <p id="soloCount" class="memory-count">1 / 3</p>
+  <p id="soloCount" class="memory-count"></p>
 
   <div class="memory-controls">
     <button onclick="previousSolo()">← Previous</button>
     <button onclick="nextSolo()">Next →</button>
   </div>
 
-  <button onclick="backToStars()">← Back to Stars</button>
-
+  <button class="back-button" onclick="backToStars()">← Back to Stars</button>
 </section>
-<script>
 
+<!-- STAR 3: ART -->
+<section id="artMemories" class="memory-section">
+  <h2>Her Creative World 🎨</h2>
+  <p class="description">A little world made by your creativity ✨</p>
+
+  <div class="memory-card">
+    <img id="artImage" src="" alt="Aditi's art and photography">
+  </div>
+
+  <p id="artCount" class="memory-count"></p>
+
+  <div class="memory-controls">
+    <button onclick="previousArt()">← Previous</button>
+    <button onclick="nextArt()">Next →</button>
+  </div>
+
+  <button class="back-button" onclick="backToStars()">← Back to Stars</button>
+</section>
+
+<!-- STAR 4: SHARED MEMORIES -->
+<section id="ourMemories" class="memory-section">
+  <h2>Our Chaos & Memories 😂</h2>
+  <p class="description">Some moments deserve their own little corner ✨</p>
+
+  <div class="memory-card">
+    <img id="ourImage" src="" alt="Our shared memory">
+  </div>
+
+  <p id="ourCount" class="memory-count"></p>
+
+  <div class="memory-controls">
+    <button onclick="previousOur()">← Previous</button>
+    <button onclick="nextOur()">Next →</button>
+  </div>
+
+  <button class="back-button" onclick="backToStars()">← Back to Stars</button>
+</section>
+
+<!-- STAR 5: FINAL SURPRISE -->
+<section id="finalSurprise" class="memory-section">
+  <h2>One Last Surprise 💌</h2>
+  <p class="description">Something special is waiting for you...</p>
+
+  <div class="envelope">💌</div>
+
+  <button onclick="revealLetter()">OPEN YOUR LETTER ✨</button>
+
+  <div id="letterCard">
+    <h2>A Little Note For You 🌙</h2>
+    <p style="margin-top:20px;">
+      YOUR LETTER GOES HERE.
+    </p>
+    <p style="margin-top:15px; color:#c9b9ff;">
+      Replace this placeholder with your own words before publishing.
+    </p>
+  </div>
+
+  <button class="back-button" onclick="backToStars()">← Back to Stars</button>
+</section>
+
+<script>
 function enterUniverse() {
   document.querySelector(".content").style.display = "none";
   document.getElementById("constellation").style.display = "block";
   document.body.style.overflow = "auto";
+  window.scrollTo(0, 0);
 }
-  
+
+// STARFIELD
 const starfield = document.getElementById("starfield");
 
 for (let i = 0; i < 75; i++) {
   const star = document.createElement("span");
   star.className = "sparkle";
-
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
-  star.style.setProperty(
-    "--duration",
-    (2 + Math.random() * 4) + "s"
-  );
-
+  star.style.setProperty("--duration", (2 + Math.random() * 4) + "s");
   star.style.animationDelay = Math.random() * 4 + "s";
   starfield.appendChild(star);
 }
@@ -455,43 +454,70 @@ for (let i = 0; i < 75; i++) {
 function createShootingStar() {
   const star = document.createElement("div");
   star.className = "shooting-star";
-
   star.style.left = (20 + Math.random() * 80) + "%";
   star.style.top = (Math.random() * 65) + "%";
-
   starfield.appendChild(star);
-
   setTimeout(() => star.remove(), 1100);
 }
 
 setInterval(createShootingStar, 4500);
- 
+
+// STAR NAVIGATION
 function openStar(number) {
+  document.getElementById("constellation").style.display = "none";
+
+  const sections = [
+    "chatMemories",
+    "soloMemories",
+    "artMemories",
+    "ourMemories",
+    "finalSurprise"
+  ];
+
+  sections.forEach(id => {
+    document.getElementById(id).style.display = "none";
+  });
+
+  const selected = sections[number - 1];
+  document.getElementById(selected).style.display = "block";
 
   if (number === 1) {
-    document.getElementById("constellation").style.display = "none";
-    document.getElementById("chatMemories").style.display = "block";
-
     chatIndex = 0;
     showChat();
-    return;
   }
 
-  const messages = {
-    2: "Some people are simply one of a kind 💜",
-    3: "Keep shining, little star 🌟",
-    4: "May life bring you endless happiness 🌙",
-    5: "There's one more surprise waiting for you 💌"
-  };
-
-  document.getElementById("starMessage").style.display = "block";
-  document.getElementById("starText").textContent = messages[number];
-             }
-
-function closeStar() {
-  document.getElementById("starMessage").style.display = "none";
+  if (number === 2) {
+    soloIndex = 0;
+    showSolo();
   }
-  
+
+  if (number === 3) {
+    artIndex = 0;
+    showArt();
+  }
+
+  if (number === 4) {
+    ourIndex = 0;
+    showOur();
+  }
+
+  if (number === 5) {
+    document.getElementById("letterCard").style.display = "none";
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function backToStars() {
+  document.querySelectorAll(".memory-section").forEach(section => {
+    section.style.display = "none";
+  });
+
+  document.getElementById("constellation").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+// CHAT PHOTOS
 const chatPhotos = [
   "images/chats/2208731303246202.jpg",
   "images/chats/741275694948433.jpg",
@@ -500,7 +526,6 @@ const chatPhotos = [
   "images/chats/Screenshot_2026-01-02-22-00-29-29_1c337646f29875672b5a61192b9010f9.jpg"
 ];
 
-let chatIndex = 0;
 const chatCaptions = [
   "Hum dono hi unpredictable the 😭😝",
   "😶‍🌫️kya reply marti hai 😂🤣 bornvita kha ke",
@@ -508,12 +533,12 @@ const chatCaptions = [
   "Aaj Tak nhi bataya 🙂\"suno toh \" ke bad kya sunna tha merko 🐸",
   "😭🤣kitni jaldi gussa ho jati ( Mera naam bhuul gayi thi na )"
 ];
+
+let chatIndex = 0;
+
 function showChat() {
   document.getElementById("chatImage").src = chatPhotos[chatIndex];
-
-  document.getElementById("chatCaption").textContent =
-    chatCaptions[chatIndex];
-
+  document.getElementById("chatCaption").textContent = chatCaptions[chatIndex];
   document.getElementById("chatCount").textContent =
     (chatIndex + 1) + " / " + chatPhotos.length;
 }
@@ -528,11 +553,99 @@ function previousChat() {
   showChat();
 }
 
-function backToStars() {
-  document.getElementById("chatMemories").style.display = "none";
-  document.getElementById("constellation").style.display = "block";
-  }
-  
+// SOLO PHOTOS - THE EXCLUDED SCREENSHOT IS NOT INCLUDED
+const soloPhotos = [
+  "images/solo/IMG-20260531-WA0002.jpg",
+  "images/solo/IMG-20260811-WA0005.jpg",
+  "images/solo/IMG-20261208-WA0001.jpg"
+];
+
+let soloIndex = 0;
+
+function showSolo() {
+  document.getElementById("soloImage").src = soloPhotos[soloIndex];
+  document.getElementById("soloCount").textContent =
+    (soloIndex + 1) + " / " + soloPhotos.length;
+}
+
+function nextSolo() {
+  soloIndex = (soloIndex + 1) % soloPhotos.length;
+  showSolo();
+}
+
+function previousSolo() {
+  soloIndex = (soloIndex - 1 + soloPhotos.length) % soloPhotos.length;
+  showSolo();
+}
+
+// ART AND PHOTOGRAPHY
+const artPhotos = [
+  "images/art/IMG-20251107-WA0007.jpg",
+  "images/art/IMG-20251107-WA0008.jpg",
+  "images/art/IMG-20251120-WA0007.jpg",
+  "images/art/IMG-20251218-WA0012.jpg",
+  "images/art/IMG-20251218-WA0013.jpg",
+  "images/art/IMG-20260721-WA0013.jpg"
+];
+
+let artIndex = 0;
+
+function showArt() {
+  document.getElementById("artImage").src = artPhotos[artIndex];
+  document.getElementById("artCount").textContent =
+    (artIndex + 1) + " / " + artPhotos.length;
+}
+
+function nextArt() {
+  artIndex = (artIndex + 1) % artPhotos.length;
+  showArt();
+}
+
+function previousArt() {
+  artIndex = (artIndex - 1 + artPhotos.length) % artPhotos.length;
+  showArt();
+}
+
+// OUR SHARED MEMORIES
+const ourPhotos = [
+  "images/our-memories/1266396445253237.jpg",
+  "images/our-memories/1588273238918691.jpg",
+  "images/our-memories/2208731303246202.jpg",
+  "images/our-memories/IMG-20251106-WA0001.jpg",
+  "images/our-memories/IMG-20251106-WA0005.jpg",
+  "images/our-memories/IMG-20260113-WA0007.jpg",
+  "images/our-memories/IMG-20260224-WA0008.jpg",
+  "images/our-memories/IMG-20260322-WA0004.jpg",
+  "images/our-memories/IMG-20260327-WA0008.jpg",
+  "images/our-memories/IMG-20260928-WA0005.jpg",
+  "images/our-memories/IMG_20261209_091717.jpg",
+  "images/our-memories/Picsart_26-12-09_13-50-52-447.jpg",
+  "images/our-memories/Picsart_26-12-09_13-54-04-740.jpg",
+  "images/our-memories/Screenshot_2026-05-29-18-43-29-45_17bb6c9ae7824da93d210753acf444e6.jpg"
+];
+
+let ourIndex = 0;
+
+function showOur() {
+  document.getElementById("ourImage").src = ourPhotos[ourIndex];
+  document.getElementById("ourCount").textContent =
+    (ourIndex + 1) + " / " + ourPhotos.length;
+}
+
+function nextOur() {
+  ourIndex = (ourIndex + 1) % ourPhotos.length;
+  showOur();
+}
+
+function previousOur() {
+  ourIndex = (ourIndex - 1 + ourPhotos.length) % ourPhotos.length;
+  showOur();
+}
+
+// FINAL LETTER
+function revealLetter() {
+  document.getElementById("letterCard").style.display = "block";
+}
 </script>
 
 </body>
